@@ -53,6 +53,11 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
     <div class="meme">Nobody:<br>Absolutely nobody:<br>You, remembering your password:<b>😎</b>(for now)</div>
     <p>Password saved. Open the SAMS app and sign in with it. Try not to let this one bunk.</p>
   </section>
+  <section id="mail" hidden>
+    <h1>Email confirmed.</h1>
+    <div class="stamp">PRESENT</div>
+    <p>It’s linked to your account. Keep signing in with your PRN or initials.</p>
+  </section>
   <section id="bad" hidden>
     <h1>This link missed the lecture.</h1>
     <div class="meme">POV: you clicked yesterday’s link<b>💀</b></div>
@@ -66,7 +71,7 @@ const $ = id => document.getElementById(id);
 const h = new URLSearchParams(location.hash.slice(1));
 const token = h.get("type") === "recovery" ? h.get("access_token") : null;
 history.replaceState(null, "", location.pathname); // keep the token out of the address bar
-$(token ? "ask" : "bad").hidden = false;
+$(token ? "ask" : h.get("type") === "email_change" ? "mail" : "bad").hidden = false;
 
 // The face judges the password while it is typed.
 $("p1").oninput = $("p2").oninput = () => {
