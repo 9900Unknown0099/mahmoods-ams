@@ -55,6 +55,35 @@
 .none h3{font-size:26px}.none p{color:var(--gray-2)}
 .cta{display:inline-block;margin-top:10px;background:#000;color:#fff;border-radius:999px;padding:13px 26px;font-weight:700}
 @media(max-width:600px){.stp{grid-template-columns:1fr}.shot{grid-column:1}.art>button{padding:20px}.art .bd{padding:0 20px 24px}}
+
+.phero{position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:flt 12s ease-in-out infinite}
+.o1{width:340px;height:340px;background:#fff;left:-90px;top:30px;opacity:.12}.o2{width:300px;height:300px;background:#30d158;right:-80px;bottom:-60px;opacity:.14;animation-delay:-6s}
+@keyframes flt{50%{transform:translate(50px,30px) scale(1.15)}}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:34px}
+.qs a{position:relative;background:#fff;border-radius:var(--radius);padding:26px;display:block;transition:transform .5s var(--ease-out),background .35s,color .35s,box-shadow .5s}
+.qs a b{display:block;font-size:20px;letter-spacing:-.03em;margin:34px 0 4px}.qs a span{color:var(--gray-2);font-size:14px;transition:color .35s}
+.qs .n{position:absolute;top:22px;left:26px;font-size:13px;font-weight:800;color:var(--gray)}
+.qs .go{position:absolute;top:18px;right:22px;font-size:22px;transition:transform .4s var(--ease-out)}
+.qs a:hover{transform:translateY(-8px);background:#000;color:#fff;box-shadow:0 24px 60px #0003}.qs a:hover span,.qs a:hover .n{color:var(--gray-3)}.qs a:hover .go{transform:translate(4px,-4px)}
+.art{animation:up .7s var(--ease-out) both}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.art:hover .ic{transform:rotate(-8deg) scale(1.08)}.art .ic{transition:transform .45s var(--ease-out)}
+.art:hover h3{letter-spacing:-.01em}.art h3{transition:letter-spacing .4s}
+.prog{display:flex;align-items:center;gap:12px;margin:2px 0 6px;color:var(--gray);font-size:13px;font-weight:700}
+.prog div{flex:1;height:6px;border-radius:3px;background:#ececf0;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#000;border-radius:3px;transition:width .6s var(--ease-out)}
+.stp{position:relative;transition:background .3s}.stp:not(:last-of-type)::before{content:"";position:absolute;left:17px;top:64px;bottom:-4px;width:2px;background:#e5e5ea}
+.num{cursor:pointer;transition:transform .35s var(--ease-out),background .3s;border:0;font:800 15px var(--font)}.num:hover{transform:scale(1.15)}
+.stp.done .num{background:var(--ok)}.stp.done h4{color:var(--gray);text-decoration:line-through}
+.phone{transition:transform .5s var(--ease-out),box-shadow .5s}.phone:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 26px 54px rgba(0,0,0,.25)}
+mark{background:#000;color:#fff;border-radius:4px;padding:0 3px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13px;font-weight:700;color:var(--gray)}
+.rel a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink);transition:.25s}.rel a:hover{background:#000;color:#fff;border-color:#000;transform:translateY(-2px)}
+.vote .cp{margin-left:auto}
+.exp{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;transition:.25s}.exp:hover{background:#000;color:#fff}
+.help-cta{margin-top:34px;background:#000;color:#fff;border-radius:var(--radius);padding:38px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.help-cta:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff14,transparent);animation:sw 6s ease-in-out infinite}@keyframes sw{60%,100%{left:130%}}
+.help-cta h3{margin:0 0 4px;font-size:26px;letter-spacing:-.03em;color:#fff}.help-cta p{margin:0;color:var(--gray-3)}.help-cta .cta{margin:0 0 0 auto;background:#fff;color:#000;transition:transform .3s var(--ease-out)}.help-cta .cta:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -69,6 +98,7 @@
 <div class="drawer" aria-hidden="true"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="help.html">Help</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a></div>
 
 <section class="phero" data-nav="dark">
+  <i class="orb o1"></i><i class="orb o2"></i>
   <div class="wrap" style="position:relative">
     <p class="eyebrow rv">Help centre</p>
     <h1 class="display split" style="font-size:clamp(44px,8vw,100px)"><span class="grad">How can we<br>help?</span></h1>
@@ -79,10 +109,16 @@
 
 <main class="hc-main" data-nav="light">
   <div class="narrow" style="width:min(900px,100% - 40px)">
+    <div class="qs">
+      <a href="#install"><span class="n">STEP 1</span><i class="go">↗</i><b>Install the app</b><span>Download and install in a minute</span></a>
+      <a href="#login"><span class="n">STEP 2</span><i class="go">↗</i><b>Sign in</b><span>Use your college email</span></a>
+      <a href="#mark"><span class="n">STEP 3</span><i class="go">↗</i><b>Mark attendance</b><span>Save a whole class in one tap</span></a>
+    </div>
     <div class="hc-tabs" id="tabs"></div>
-    <div class="hc-meta"><span id="count"></span><span>Tap a topic to open it</span></div>
+    <div class="hc-meta"><span id="count"></span><button class="exp" id="exp">Expand all</button></div>
     <div id="list"></div>
     <div class="none" id="none"><h3>Nothing found</h3><p>We have noted this search, so we can add an answer.<br>Meanwhile, write to us and we will reply.</p><a class="cta" href="mailto:9900unknown0099@gmail.com?subject=AMS%20help">Email support</a></div>
+    <div class="help-cta"><div><h3>Still need help?</h3><p>Tell us what went wrong and we will reply.</p></div><a class="cta" href="mailto:9900unknown0099@gmail.com?subject=AMS%20help">Email support</a></div>
   </div>
 </main>
 
@@ -155,25 +191,34 @@ const A=[
  n:'Still stuck? Email us the code you see.'}
 ];
 const $=s=>document.querySelector(s),track=(n,d)=>{try{window.AMSTrack&&window.AMSTrack(n,d)}catch(e){}};
+const REL={install:['update','login'],update:['install'],login:['errors','install'],'student-view':['login','parent'],mark:['reports','timetable'],reports:['mark','timetable'],timetable:['admin','mark'],admin:['timetable','reports'],parent:['student-view','login'],errors:['login','install']};
+const T=Object.fromEntries(A.map(a=>[a.id,a.t]));
 let role='all',term='';
-const list=$('#list');
-function card(a){const steps=a.s.map((x,i)=>`<div class="stp"><div class="num">${i+1}</div><div><h4>${x[0]}</h4><p>${x[1]}</p></div>${x[2]?`<div class="shot"><div class="phone"><img src="${x[2]}" alt="${x[0]}" loading="lazy"></div></div>`:''}</div>`).join('');
+const list=$('#list'),re=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const hl=x=>term.trim()?x.replace(new RegExp(re(term.trim()),'gi'),m=>`<mark>${m}</mark>`):x;
+function card(a,k){const steps=a.s.map((x,i)=>`<div class="stp"><button class="num" aria-label="Mark step ${i+1} done">${i+1}</button><div><h4>${hl(x[0])}</h4><p>${hl(x[1])}</p></div>${x[2]?`<div class="shot"><div class="phone"><img src="${x[2]}" alt="${x[0]}" loading="lazy"></div></div>`:''}</div>`).join('');
  const voted=localStorage.getItem('v_'+a.id);
- return `<article class="art" id="${a.id}"><button aria-expanded="false"><span class="ic">${a.e}</span><span><h3>${a.t}</h3><small>${a.r.map(r=>ROLES[r]).join(' · ')} · ${a.s.length} steps</small></span><span class="arr">+</span></button><div class="bd">${steps}${a.n?`<div class="tip">💡 ${a.n}</div>`:''}<div class="vote">${voted?`<span class="done">Thanks for your feedback ✓</span>`:`Did this solve your problem? <button data-v="1">👍 Yes</button><button data-v="0">👎 No</button>`}</div></div></article>`}
+ return `<article class="art" id="${a.id}" style="animation-delay:${k*50}ms"><button aria-expanded="false"><span class="ic">${a.e}</span><span><h3>${hl(a.t)}</h3><small>${a.r.map(r=>ROLES[r]).join(' · ')} · ${a.s.length} steps</small></span><span class="arr">+</span></button><div class="bd"><div class="prog"><span class="pt">0 of ${a.s.length} done</span><div><i></i></div></div>${steps}${a.n?`<div class="tip">💡 ${a.n}</div>`:''}<div class="vote">${voted?`<span class="done">Thanks for your feedback ✓</span>`:`Did this solve your problem? <button data-v="1">👍 Yes</button><button data-v="0">👎 No</button>`}<button class="cp" data-cp>🔗 Copy link</button></div>${REL[a.id]?`<div class="rel">Related: ${REL[a.id].map(r=>`<a href="#${r}">${T[r]}</a>`).join('')}</div>`:''}</div></article>`}
 function render(){const t=term.toLowerCase().trim();
  const f=A.filter(a=>(role==='all'||a.r.includes(role)||a.r.includes('all'))&&(!t||(a.t+' '+a.k+' '+a.s.map(x=>x.join(' ')).join(' ')).toLowerCase().includes(t)));
  list.innerHTML=f.map(card).join('');$('#none').style.display=f.length?'none':'block';
  $('#count').textContent=f.length+(f.length===1?' topic':' topics');
+ if(t&&f.length===1)list.firstChild.classList.add('open');
  if(!f.length&&t.length>2){clearTimeout(render.t);render.t=setTimeout(()=>track('help_search_empty',{q:t}),900)}}
 $('#tabs').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="chip${k==='all'?' on':''}" data-r="${k}">${k==='all'?'Everything':'I am a '+v.toLowerCase()}</button>`).join('');
 $('#quick').innerHTML=['Install','Login','Report','E-101','Timetable'].map(x=>`<button class="chip">${x}</button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;role=b.dataset.r;document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c===b));render()};
 $('#quick').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('#q').value=b.textContent;term=b.textContent;render()};
 $('#q').oninput=e=>{term=e.target.value;render()};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
+$('#exp').onclick=e=>{const arts=[...list.children],open=e.target.textContent==='Expand all';arts.forEach(a=>{a.classList.toggle('open',open);a.querySelector('button').setAttribute('aria-expanded',open)});e.target.textContent=open?'Collapse all':'Expand all'};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}if(e.key==='Escape'&&term){$('#q').value='';term='';render();$('#q').blur()}});
 list.onclick=e=>{const art=e.target.closest('.art');if(!art)return;
  const v=e.target.closest('[data-v]');
  if(v){localStorage.setItem('v_'+art.id,v.dataset.v);track('help_vote',{id:art.id,helpful:+v.dataset.v});art.querySelector('.vote').innerHTML='<span class="done">Thanks for your feedback ✓</span>';return}
+ if(e.target.closest('[data-cp]')){const u=location.origin+location.pathname+'#'+art.id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{});e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='🔗 Copy link',1800);return}
+ const n=e.target.closest('.num');
+ if(n){const stp=n.closest('.stp');stp.classList.toggle('done');n.textContent=stp.classList.contains('done')?'✓':[...stp.parentNode.querySelectorAll('.stp')].indexOf(stp)+1;
+  const all=art.querySelectorAll('.stp'),d=art.querySelectorAll('.stp.done').length;art.querySelector('.prog i').style.width=d/all.length*100+'%';art.querySelector('.pt').textContent=d===all.length?'All done 🎉':d+' of '+all.length+' done';return}
  if(e.target.closest('.art>button')){const o=art.classList.toggle('open');art.querySelector('button').setAttribute('aria-expanded',o);if(o){history.replaceState(null,'','#'+art.id);track('help_open',{id:art.id})}}};
 function openHash(){const id=location.hash.slice(1),el=id&&document.getElementById(id);if(el){el.classList.add('open');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),200)}}
 render();openHash();addEventListener('hashchange',openHash);

@@ -21,43 +21,60 @@
 
 
 <style>
-/* Privacy-page-only design. Other pages and global assets remain unchanged. */
-.privacy-hero{padding-bottom:108px!important;background:radial-gradient(ellipse at 52% 85%,#202039 0%,#08090f 48%,#000 83%)}
-.privacy-hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#6c6c8d,transparent)}
-.privacy-hero .privacy-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #454559;background:#ffffff0a;border-radius:99px;padding:10px 16px;color:#d4d4e5;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:26px}
-.privacy-kicker:before{content:"";width:7px;height:7px;background:#a99cff;border-radius:50%;box-shadow:0 0 16px #a99cff}
-.privacy-hero .privacy-sub{font-size:clamp(17px,2vw,22px);max-width:680px;margin:23px auto 0;color:#b3b3c3;line-height:1.65}
-.privacy-hero .privacy-meta{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:34px}
-.privacy-meta span{padding:9px 15px;border:1px solid #ffffff24;border-radius:99px;color:#d4d4df;font-size:12px;background:#ffffff09}
-.privacy-layout{background:#f6f7fb;padding:90px 0 120px!important}
-.privacy-grid{display:grid;grid-template-columns:265px minmax(0,1fr);gap:32px;align-items:start}
-.privacy-sidebar{position:sticky;top:100px;background:#fff;border:1px solid #e8eaf1;border-radius:22px;padding:24px;box-shadow:0 12px 36px #171b3210}
-.privacy-sidebar .side-label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#7b8192;font-weight:800;margin:0 0 17px}
-.privacy-sidebar nav{display:grid;gap:3px}
-.privacy-sidebar a{display:block;padding:11px 12px;color:#50576a;font-size:13px;font-weight:600;border-radius:10px;transition:background .2s,color .2s}
-.privacy-sidebar a:hover,.privacy-sidebar a:focus-visible{background:#f0efff;color:#473c9d}
-.privacy-sidebar .sidebar-contact{margin-top:20px;padding-top:19px;border-top:1px solid #ececf2;font-size:12px;color:#73798a;line-height:1.7}
-.privacy-sidebar .sidebar-contact a{padding:3px 0;overflow-wrap:anywhere;color:#5144a8}
+/* Privacy page: matches the site's black and white theme */
+.pbar{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:#fff;z-index:400;mix-blend-mode:difference}
+.privacy-hero{position:relative;padding-bottom:110px!important;background:radial-gradient(ellipse at 50% 120%,#2a2a2d 0%,#0b0b0c 50%,#000 80%)}
+.privacy-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 70%);animation:gridMove 20s linear infinite}
+@keyframes gridMove{to{background-position:64px 64px}}
+.privacy-kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-dark);background:#ffffff0a;border-radius:99px;padding:10px 18px;color:#d2d2d7;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.privacy-kicker:before{content:"";width:7px;height:7px;background:#30d158;border-radius:50%;animation:ping 2s infinite}
+.privacy-sub{font-size:clamp(17px,2vw,22px);max-width:680px;margin:24px auto 0;color:var(--gray-3);line-height:1.6}
+.privacy-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
+.privacy-meta span{padding:9px 16px;border:1px solid var(--line-dark);border-radius:99px;color:#d2d2d7;font-size:13px;font-weight:600;transition:background .3s,color .3s,transform .3s var(--ease-out)}
+.privacy-meta span:hover{background:#fff;color:#000;transform:translateY(-3px)}
+.privacy-layout{background:var(--mist);padding:80px 0 120px!important}
+.privacy-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+.privacy-sidebar{position:sticky;top:78px;background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 10px 40px #0000000d}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gray);font-weight:800;margin:0 0 14px}
+.privacy-sidebar nav{display:grid;gap:2px}
+.privacy-sidebar nav a{position:relative;display:block;padding:11px 14px;color:var(--gray-2);font-size:14px;font-weight:600;border-radius:12px;transition:background .3s,color .3s,transform .3s var(--ease-out)}
+.privacy-sidebar nav a:hover{background:var(--mist);color:#000;transform:translateX(5px)}
+.privacy-sidebar nav a.on{background:#000;color:#fff;transform:translateX(5px)}
+.sidebar-contact{margin-top:18px;padding-top:18px;border-top:1px solid #ececf0;font-size:13px;color:var(--gray-2);line-height:1.6}
+.sidebar-contact a{display:block;margin-top:6px;color:#000;font-weight:700;transition:transform .3s var(--ease-out)}
+.sidebar-contact a:hover{transform:translateX(5px)}
 .privacy-content{min-width:0}
-.privacy-intro{padding:31px 36px;border-radius:22px;background:linear-gradient(135deg,#171729,#303051);color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
-.privacy-intro:after{content:"";position:absolute;width:210px;height:210px;right:-80px;top:-100px;background:#a79bff30;border-radius:50%;filter:blur(12px)}
-.privacy-intro .eyebrow{color:#b8aeff;margin-bottom:12px}
-.privacy-intro h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.045em;line-height:1.2;margin:0 0 13px}
-.privacy-intro p{color:#c8c8db;font-size:15px;line-height:1.7;max-width:600px;margin:0}
-.privacy-section{background:#fff;border:1px solid #e8eaf1;border-radius:20px;padding:32px 36px;margin-bottom:16px;scroll-margin-top:100px;box-shadow:0 5px 24px #171b3208}
-.privacy-section .section-num{display:inline-flex;align-items:center;justify-content:center;background:#f0efff;color:#5546b0;border-radius:11px;width:37px;height:37px;font-size:13px;font-weight:800;margin-bottom:15px}
-.privacy-section h2{font-size:clamp(21px,2.5vw,27px);font-weight:750;letter-spacing:-.035em;margin:0 0 15px;color:#181a27}
-.privacy-section p{font-size:15px;line-height:1.85;color:#5b6272;margin:0 0 12px}
-.privacy-section p:last-child{margin-bottom:0}
-.privacy-section a{color:#5544b6;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
-.privacy-section strong{color:#242438}
-.privacy-end{margin-top:25px;text-align:center;color:#74798a;font-size:13px;line-height:1.7}
-@media(max-width:800px){.privacy-grid{grid-template-columns:1fr;gap:22px}.privacy-sidebar{position:static}.privacy-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.privacy-layout{padding:54px 0 80px!important}}
-@media(max-width:520px){.privacy-hero{padding-bottom:74px!important}.privacy-sidebar nav{grid-template-columns:1fr 1fr}.privacy-sidebar a{font-size:12px;padding:9px}.privacy-section{padding:25px 23px}.privacy-intro{padding:29px 25px}.privacy-meta span{font-size:11px}.privacy-grid{gap:15px}}
-@media(prefers-reduced-motion:reduce){.privacy-sidebar a{transition:none}}
+.privacy-intro{position:relative;overflow:hidden;background:#000;color:#fff;border-radius:var(--radius);padding:40px;margin-bottom:16px}
+.privacy-intro:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff14,transparent);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.privacy-intro .eyebrow{color:var(--gray-3)}
+.privacy-intro h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;line-height:1.08;margin:8px 0 14px}
+.privacy-intro p{color:var(--gray-3);font-size:16px;line-height:1.65;max-width:600px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.gl{background:#fff;border-radius:var(--radius);padding:26px;transition:transform .5s var(--ease-out),background .35s,color .35s,box-shadow .5s}
+.gl svg{width:34px;height:34px;margin-bottom:34px;transition:transform .6s var(--ease-out)}
+.gl b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.gl p{margin:0;font-size:14px;line-height:1.55;color:var(--gray-2);transition:color .35s}
+.gl:hover{transform:translateY(-8px);background:#000;color:#fff;box-shadow:0 24px 60px #0003}
+.gl:hover p{color:var(--gray-3)}.gl:hover svg{transform:scale(1.15) rotate(-6deg)}
+.privacy-section{background:#fff;border:1px solid transparent;border-radius:var(--radius);padding:34px 38px;margin-bottom:14px;scroll-margin-top:90px}
+.privacy-section.rv.in{transition:transform .5s var(--ease-out),box-shadow .5s,border-color .3s,opacity 1s var(--ease-out)}
+.privacy-section.in:hover{transform:translateY(-5px);border-color:#000;box-shadow:0 20px 60px #00000014}
+.section-num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#000;color:#fff;font-size:13px;font-weight:800;margin-bottom:16px;transition:transform .6s var(--ease-out)}
+.privacy-section:hover .section-num{transform:rotate(360deg) scale(1.1)}
+.privacy-section h2{display:inline;font-size:clamp(22px,2.6vw,30px);font-weight:750;letter-spacing:-.035em;margin:0;background:linear-gradient(#000,#000) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease-out);padding-bottom:4px}
+.privacy-section:hover h2{background-size:100% 2px}
+.privacy-section p{font-size:16px;line-height:1.75;color:var(--gray-2);margin:16px 0 0}
+.privacy-section a{color:#000;font-weight:600;overflow-wrap:anywhere;background:linear-gradient(#000,#000) 0 100%/100% 1px no-repeat;transition:background-size .3s}
+.privacy-section a:hover{background-size:100% 100%;color:#fff}
+.privacy-section strong{color:#000}
+.privacy-end{margin-top:26px;text-align:center;color:var(--gray);font-size:13px}
+@media(max-width:860px){.privacy-grid{grid-template-columns:1fr}.privacy-sidebar{position:static}.privacy-sidebar nav{grid-template-columns:1fr 1fr}.privacy-intro{padding:28px}.privacy-section{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="pbar" id="pbar"></div>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="Mahmoods AMS home"><img src="assets/img/icon-96.webp" alt="" width="24" height="24">Mahmoods AMS</a>
@@ -94,48 +111,49 @@
     </aside>
     <main class="privacy-content">
       <div class="privacy-intro"><p class="eyebrow">Our commitment</p><h2>Clear information.<br>Responsible handling.</h2><p>Explore the policy below to understand what information the app may use, why it is needed, and how to contact us about your data.</p></div>
-<article class="privacy-section" id="s1"><span class="section-num">01</span>
+<div class="glance"><div class="gl rv" style="--d:.05s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>Not sold for ads</b><p>Personal and academic information is not intended to be sold for advertising.</p></div><div class="gl rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg><b>Limited access</b><p>Access is limited to authorized users and their assigned permissions.</p></div><div class="gl rv" style="--d:.25s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>You can ask</b><p>Request access, correction or deletion of your information by email.</p></div></div>
+<article class="privacy-section rv" id="s1"><span class="section-num">01</span>
 <h2>1. Introduction</h2>
     <p>Mahmoods AMS is an Android application designed to support academic attendance management and related academic activities for authorized students and college staff.</p>
     </article>
-<article class="privacy-section" id="s2"><span class="section-num">02</span>
+<article class="privacy-section rv" id="s2"><span class="section-num">02</span>
 <h2>2. Information We Handle</h2>
     <p>Depending on the features used and the institution&rsquo;s configuration, the application may process account information such as email addresses and account identifiers, student or staff identifiers, academic information, timetable data, and attendance records.</p>
     <p>Firebase services may process technical information required for authentication, security, and service operation.</p>
     <p>The website records anonymous usage statistics, such as pages visited, time spent, device type, download clicks, ratings and help feedback, using a random identifier stored in your browser. It does not collect your name, email or location, and you can disable it with your browser&rsquo;s Do Not Track setting.</p>
     </article>
-<article class="privacy-section" id="s3"><span class="section-num">03</span>
+<article class="privacy-section rv" id="s3"><span class="section-num">03</span>
 <h2>3. How Information Is Used</h2>
     <p>Information is used to authenticate authorized users, provide attendance and academic features, display permitted records, synchronize supported data, and maintain application security.</p>
     </article>
-<article class="privacy-section" id="s4"><span class="section-num">04</span>
+<article class="privacy-section rv" id="s4"><span class="section-num">04</span>
 <h2>4. Authentication and Service Providers</h2>
     <p>Mahmoods AMS uses Firebase services for supported authentication and cloud-data functions. Depending on the sign-in method, users may authenticate with email and password or Google Sign-In.</p>
     <p>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
     <p>Firebase Privacy and Security: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">https://firebase.google.com/support/privacy</a></p>
     </article>
-<article class="privacy-section" id="s5"><span class="section-num">05</span>
+<article class="privacy-section rv" id="s5"><span class="section-num">05</span>
 <h2>5. Storage and Security</h2>
     <p>The application may store supported information locally on the device and remotely through configured cloud services. Reasonable measures are intended to protect information, but no system can guarantee absolute security.</p>
     </article>
-<article class="privacy-section" id="s6"><span class="section-num">06</span>
+<article class="privacy-section rv" id="s6"><span class="section-num">06</span>
 <h2>6. Data Sharing</h2>
     <p>Personal and academic information is not intended to be sold for advertising purposes. Information may be processed by service providers to operate the application or disclosed when required by applicable law.</p>
     </article>
-<article class="privacy-section" id="s7"><span class="section-num">07</span>
+<article class="privacy-section rv" id="s7"><span class="section-num">07</span>
 <h2>7. Data Retention and Deletion</h2>
     <p>Information should be retained only as long as necessary for academic, operational, and legal purposes. To request access to, correction of, or deletion of personal information, contact the email address below. Requests concerning official academic records may require coordination with the responsible institution.</p>
     <p>Uninstalling the application does not necessarily delete information stored in cloud services.</p>
     </article>
-<article class="privacy-section" id="s8"><span class="section-num">08</span>
+<article class="privacy-section rv" id="s8"><span class="section-num">08</span>
 <h2>8. Student Information</h2>
     <p>Mahmoods AMS may process student information for academic and attendance-management purposes. Access should be limited to authorized users and their assigned permissions.</p>
     </article>
-<article class="privacy-section" id="s9"><span class="section-num">09</span>
+<article class="privacy-section rv" id="s9"><span class="section-num">09</span>
 <h2>9. Changes to This Policy</h2>
     <p>This policy may be updated when application features or data practices change. The latest version will be published at this URL.</p>
     </article>
-<article class="privacy-section" id="s10"><span class="section-num">10</span>
+<article class="privacy-section rv" id="s10"><span class="section-num">10</span>
 <h2>10. Contact</h2>
     <p><strong>Application:</strong> Mahmoods AMS</p>
     <p><strong>Developer:</strong> MZN Devs</p>
@@ -163,6 +181,13 @@
     </div>
   </div>
 </footer>
+<script>
+(()=>{const bar=document.getElementById('pbar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+Math.min(1,scrollY/(h.scrollHeight-innerHeight||1))+')'},{passive:true});
+const links=[...document.querySelectorAll('.privacy-sidebar nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.privacy-section').forEach(a=>io.observe(a))})();
+</script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/track.js" defer></script>
 </body>
