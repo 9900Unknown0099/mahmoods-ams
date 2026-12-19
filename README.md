@@ -1,48 +1,60 @@
-<div align="center">
+# Mahmoods AMS Website
 
-<img src="assets/img/icon-512.png" width="96" alt="Mahmoods AMS">
+Static website for Mahmoods AMS. Built with plain HTML, CSS, and JavaScript; no build step is required.
 
-# Mahmoods AMS
+## Publish with GitHub Pages
 
-**Smart attendance for colleges. Live class attendance, editable timetables and Excel reports, on Android.**
+Repository: `9900Unknown0099/mahmoods-ams-website`
 
-[![Download](https://img.shields.io/badge/Download-Android_APK-000?style=for-the-badge&logo=android&logoColor=white)](https://9900Unknown0099.github.io/mahmoods-ams-website/download.html)
-[![Help centre](https://img.shields.io/badge/Help-Centre-000?style=for-the-badge)](https://9900Unknown0099.github.io/mahmoods-ams-website/help.html)
-[![Website](https://img.shields.io/badge/Website-Visit-000?style=for-the-badge)](https://9900Unknown0099.github.io/mahmoods-ams-website/)
+1. Create a **public** repository named `mahmoods-ams-website` under the GitHub account `9900Unknown0099`.
+2. Upload the **contents of this folder** to the repository root. `index.html`, `privacy.html`, `assets/`, `downloads/`, and `.nojekyll` should be directly at the repository root—not inside another nested website folder.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Select branch `main`, folder `/(root)`, and click **Save**.
+6. Wait for the Pages deployment to finish. The expected URL is `https://9900Unknown0099.github.io/mahmoods-ams-website/`.
 
-If this project helps you, please **give it a star ⭐**. It helps other students find it.
+If you already created the repository, upload these files to it instead of creating a duplicate.
 
-</div>
+## Optional: GitHub Releases for APK downloads
 
-## Why Mahmoods AMS
+GitHub Pages hosts the website; GitHub Releases can host versioned APK downloads as a secondary source.
 
-Manual roll calls cost teaching time and leave records open to mistakes. Mahmoods AMS records who was present, when, and shows the right numbers to the right people.
+1. Open the repository's **Releases** section and choose **Draft a new release**.
+2. Create a tag such as `v1.0.0` and title it `Mahmoods AMS v1.0.0`.
+3. Attach the signed release APK as a release asset and publish the release.
+4. Copy the release asset's download URL before changing the website's download button. Test that URL in a private/incognito window.
 
-- **Four roles:** student, faculty, proctor and admin
-- **Live attendance** for the running lecture, saved in one tap
-- **Editable timetable**, with one-day changes
-- **Defaulter tracking** with 75%, 70% or 65% thresholds
-- **Excel reports** in the college register format
-- **Works on Android 7.0 and newer**, about 23 MB
+The current site retains its existing APK download path. Do not change it to a release URL until the release asset has actually been published and verified.
 
-## Screenshots
+## Releasing a new version (automatic)
+1. Name the new file with the next version: `Mahmoods-AMS-v1.1.apk`, then `v1.2`, and so on.
+2. Upload it into the `downloads` folder on GitHub (Add file -> Upload files). Do **not** delete the old APKs.
+3. Optional: add `downloads/Mahmoods-AMS-v1.1.txt` with one change per line; it shows as "What's new".
+4. That's it. The GitHub Action (`.github/workflows/update-downloads.yml`) runs, makes the highest version the main Download button, moves every older one into **Previous versions**, and refreshes the size and SHA-256. Give it about a minute.
 
-<p align="center">
-<img src="assets/img/login.webp" width="180"> <img src="assets/img/student.webp" width="180"> <img src="assets/img/reports.webp" width="180"> <img src="assets/img/timetable.webp" width="180">
-</p>
+No Action? Run `python3 tools/update_site.py` locally, then commit and push.
 
-## Get the app
+## Security and publishing notes
 
-1. Open the [download page](https://9900Unknown0099.github.io/mahmoods-ams-website/download.html) on your Android phone.
-2. Download the APK and allow installs from your browser when asked.
-3. Stuck? The [help centre](https://9900Unknown0099.github.io/mahmoods-ams-website/help.html) explains every step.
+- Never commit signing keystores, passwords, access tokens, or private configuration files.
+- Only distribute APKs signed with the intended release key.
+- Review the contact email and privacy-policy statements before public launch.
+- All site links are relative so the site can run from a GitHub Pages project subpath.
 
-## Built for
+## Files
 
-Sharad Institute of Technology College of Engineering, Yadrav-Ichalkaranji.
+- `index.html` — homepage
+- `features.html` — features
+- `how-it-works.html` — workflow
+- `download.html` — downloads and requirements
+- `about.html` — about
+- `privacy.html` — privacy policy
+- `404.html` — not-found page
+- `assets/` — CSS, JavaScript, and images
+- `downloads/` — current APK
 
-## Maintainers
+## How installed apps learn about updates
+`version.json` (written by `tools/update_site.py`, i.e. by the GitHub Action) holds the newest version number, its download link and the notes from `downloads/Mahmoods-AMS-vX.Y.txt`. The app reads it, shows "Update available" on its About screen and sends a notification. Keep it in the repo root and don't edit it by hand.
 
-Deploying and releasing new versions: see [DEPLOY_TO_GITHUB.md](DEPLOY_TO_GITHUB.md).
-
-Copyright © 2026 MZN Devs. All rights reserved.
+## IMPORTANT: the hidden `.github` folder
+GitHub's "Upload files" drag-and-drop silently skips folders that start with a dot. Without `.github/workflows/update-downloads.yml` NOTHING updates automatically. Create it with **Add file -> Create new file**, type `.github/workflows/update-downloads.yml` as the name (typing the slashes makes the folders), paste the file's contents and commit. Also set **Settings -> Actions -> General -> Workflow permissions -> Read and write**.
