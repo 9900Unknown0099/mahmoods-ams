@@ -6,9 +6,9 @@
 
 **Smart attendance for colleges. Live class attendance, editable timetables and Excel reports, on Android.**
 
-[![Download](https://img.shields.io/badge/Download-Android_APK-000?style=for-the-badge&logo=android&logoColor=white)](https://9900Unknown0099.github.io/mahmoods-ams-website/download.html)
-[![Help centre](https://img.shields.io/badge/Help-Centre-000?style=for-the-badge)](https://9900Unknown0099.github.io/mahmoods-ams-website/help.html)
-[![Website](https://img.shields.io/badge/Website-Visit-000?style=for-the-badge)](https://9900Unknown0099.github.io/mahmoods-ams-website/)
+[![Download](https://img.shields.io/badge/Download-Android_APK-000?style=for-the-badge&logo=android&logoColor=white)](https://9900unknown0099.github.io/mahmoods-ams/download.html)
+[![Help centre](https://img.shields.io/badge/Help-Centre-000?style=for-the-badge)](https://9900unknown0099.github.io/mahmoods-ams/help.html)
+[![Website](https://img.shields.io/badge/Website-Visit-000?style=for-the-badge)](https://9900unknown0099.github.io/mahmoods-ams/)
 
 If this project helps you, please **give it a star ⭐**. It helps other students find it.
 
@@ -33,9 +33,9 @@ Manual roll calls cost teaching time and leave records open to mistakes. Mahmood
 
 ## Get the app
 
-1. Open the [download page](https://9900Unknown0099.github.io/mahmoods-ams-website/download.html) on your Android phone.
+1. Open the [download page](https://9900unknown0099.github.io/mahmoods-ams/download.html) on your Android phone.
 2. Download the APK and allow installs from your browser when asked.
-3. Stuck? The [help centre](https://9900Unknown0099.github.io/mahmoods-ams-website/help.html) explains every step.
+3. Stuck? The [help centre](https://9900unknown0099.github.io/mahmoods-ams/help.html) explains every step.
 
 ## Built for
 

@@ -1,8 +1,8 @@
 /* Mahmoods AMS — privacy-friendly site stats (visits, time, downloads, ratings, help votes).
    Needs the Supabase project from supabase-setup.sql. Fill in the two values below. */
 (() => {
-  const URL_ = 'https://gshewksuyjjmtmegwhxr.supabase.co';        // e.g. https://abcd1234.supabase.co
-  const KEY  = 'sb_publishable_x-RQoFov7ZeNo3eK1g3QQA_2peIEcUO';   // the public "anon" key (safe in a website)
+  const URL_ = 'PASTE_SUPABASE_URL';        // e.g. https://abcd1234.supabase.co
+  const KEY  = 'PASTE_SUPABASE_ANON_KEY';   // the public "anon" key (safe in a website)
   const START = 0;                          // add a number here if you want to start the counter above 0
   const ok = URL_.startsWith('http') && KEY.length > 20;
   const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
@@ -47,7 +47,7 @@
 
 
   /* GitHub star card: shown after a download starts. Never blocks the download. */
-  const REPO = 'https://github.com/9900Unknown0099/mahmoods-ams-website';
+  const REPO = 'https://github.com/9900Unknown0099/mahmoods-ams';
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href*="github.com/9900Unknown0099"]'); if (a) { send('star_click', { from: 'link' }); try { localStorage.setItem('ams_starred', '1'); } catch (x) {} } });
   function showStar() {
     try { if (localStorage.getItem('ams_starred') || Date.now() - (+localStorage.getItem('ams_star_later') || 0) < 6048e5 || document.getElementById('starcard')) return; } catch (x) {}
