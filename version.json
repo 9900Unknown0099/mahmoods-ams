@@ -1,7 +1,7 @@
 {
-  "versionName": "1.6",
-  "apkUrl": "downloads/Mahmoods-AMS-v1.6.apk",
-  "pageUrl": "download.html",
+  "versionName": "1.4",
+  "apkUrl": "download.html?src=app-update&auto=1",
+  "pageUrl": "download.html?src=app-update",
   "notes": [],
-  "sha256": "493e469fc5e6c7db238fe9a1809a70ddc7913a53c415a1f2a759f3cd2c839ed3"
+  "sha256": "91bc095e0a317a5792da4a3d26d238f1a6e91a6e02bd8529615c42bd410ea948"
 }

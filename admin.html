@@ -124,7 +124,7 @@ function draw(cur,prev){const n=DAYS,pick=(a,nm)=>a.filter(r=>r.name===nm);
  const avg=a=>a.length?a.reduce((s,r)=>s+(r.data.sec||0),0)/a.length:0,avgR=R.length?R.reduce((s,r)=>s+(r.data.stars||0),0)/R.length:0,solved=HV.length?HV.filter(r=>r.data.helpful==1).length/HV.length*100:0;
  const K=[{l:'Visitors',v:uniq(V.map(r=>r.vid)),p:uniq(pV.map(r=>r.vid)),s:'Unique people',sp:perDay(V,n,r=>r.vid),c:'#000'},
   {l:'Page views',v:V.length,p:pV.length,s:'Pages opened',sp:keys(n).map(k=>V.filter(r=>dk(r.created_at)===k).length),c:'#000'},
-  {l:'Downloads',v:D.length,p:pD.length,s:'APK taps',sp:keys(n).map(k=>D.filter(r=>dk(r.created_at)===k).length),c:'#1a9e4b'},
+  {l:'Downloads',v:D.length,p:pD.length,s:'APK taps · '+D.filter(r=>r.src==='app-update').length+' from app',sp:keys(n).map(k=>D.filter(r=>dk(r.created_at)===k).length),c:'#1a9e4b'},
   {l:'Avg. time',v:avg(T),p:avg(pT),s:'Per visit',sp:keys(n).map(k=>avg(T.filter(r=>dk(r.created_at)===k))),c:'#000',f:ft}];
  const bc=bigChart(V,D,n),sn={qr:'QR code',app:'App Help button',direct:'Direct link',web:'Other website'};
  const sources=by(V.filter((r,i,a)=>a.findIndex(x=>x.sid===r.sid)===i),r=>r.src||'direct'),devices=by(V.filter((r,i,a)=>a.findIndex(x=>x.vid===r.vid)===i),r=>r.device||'phone');
