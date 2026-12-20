@@ -101,7 +101,7 @@ for page in glob.glob(os.path.join(ROOT, "*.html")):
 
 # version.json is what the installed APP reads to learn that a newer version exists.
 with open(os.path.join(ROOT, "version.json"), "w", encoding="utf-8") as f:
-    json.dump({"versionName": latest["v"], "apkUrl": "downloads/" + latest["file"], "pageUrl": "download.html",
+    json.dump({"versionName": latest["v"], "apkUrl": "download.html?src=app-update&auto=1", "pageUrl": "download.html?src=app-update",
                "notes": latest["notes"], "sha256": latest["sha"]}, f, indent=2)
 print("Wrote version.json")
 
