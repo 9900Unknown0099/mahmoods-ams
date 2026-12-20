@@ -1,4 +1,4 @@
-# Deploy Mahmoods AMS Website to GitHub Pages
+# Deploy SAMS Website to GitHub Pages
 
 ## Create the repository
 
@@ -38,9 +38,9 @@ After the website is live, create a GitHub Release from **Releases → Draft a n
 
 ## Maintainer notes (previous README)
 
-# Mahmoods AMS Website
+# SAMS Website
 
-Static website for Mahmoods AMS. Built with plain HTML, CSS, and JavaScript; no build step is required.
+Static website for SAMS. Built with plain HTML, CSS, and JavaScript; no build step is required.
 
 ## Publish with GitHub Pages
 
@@ -60,7 +60,7 @@ If you already created the repository, upload these files to it instead of creat
 GitHub Pages hosts the website; GitHub Releases can host versioned APK downloads as a secondary source.
 
 1. Open the repository's **Releases** section and choose **Draft a new release**.
-2. Create a tag such as `v1.0.0` and title it `Mahmoods AMS v1.0.0`.
+2. Create a tag such as `v1.0.0` and title it `SAMS v1.0.0`.
 3. Attach the signed release APK as a release asset and publish the release.
 4. Copy the release asset's download URL before changing the website's download button. Test that URL in a private/incognito window.
 
