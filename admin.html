@@ -83,12 +83,12 @@ const rng=$('#rng');function pill(){const b=rng.querySelector('.on'),p=rng.query
 rng.onclick=e=>{const b=e.target.closest('button');if(!b)return;rng.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));DAYS=+b.dataset.d;pill();load()};
 async function start(){await cfg;$('#login').style.display='none';$('#app').style.display='block';pill();load();setInterval(()=>{if(!document.hidden)load(true)},60000)}
 async function load(quiet){if(busy)return;busy=true;const ld=$('#ld');if(!quiet){ld.style.opacity=1;ld.style.width='55%'}
- const now=Date.now(),since=new Date(now-2*DAYS*864e5).toISOString(),rows=[];
+ const now=Date.now(),since=new Date(now-2*DAYS*864e5).toISOString(),rows=[];let err='';
  try{for(let f=0;f<60000;f+=1000){const r=await fetch(`${URL_}/rest/v1/events?select=created_at,vid,sid,name,page,src,device,data&created_at=gte.${since}&order=created_at.asc`,{headers:{apikey:KEY,Authorization:'Bearer '+TOK,'Range-Unit':'items',Range:`${f}-${f+999}`}});
   if(r.status===401){sessionStorage.removeItem('ams_tok');location.reload();return}
-  if(!r.ok)break;const c=await r.json();rows.push(...c);if(c.length<1000)break}}catch(e){}
+  if(!r.ok){err=r.status+' '+(await r.text()).slice(0,140);break}const c=await r.json();rows.push(...c);if(c.length<1000)break}}catch(e){err='Network error: '+e.message}
  const cut=now-DAYS*864e5;draw(rows.filter(r=>new Date(r.created_at)>=cut),rows.filter(r=>new Date(r.created_at)<cut));
- $('#stamp').textContent='Last '+DAYS+' days · updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ if(err)$('#stamp').innerHTML='<span style="color:#c0182b">Could not read the data ('+esc(err)+'). Run supabase-fix-grants.sql in Supabase.</span>';else $('#stamp').textContent='Last '+DAYS+' days · updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  ld.style.width='100%';setTimeout(()=>{ld.style.opacity=0;ld.style.width=0},500);busy=false}
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const uniq=a=>new Set(a).size,by=(a,f)=>a.reduce((m,x)=>{const k=f(x);m[k]=(m[k]||0)+1;return m},{});
