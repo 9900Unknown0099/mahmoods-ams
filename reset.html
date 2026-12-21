@@ -21,17 +21,20 @@ input{display:block;width:100%;height:48px;margin:4px 0 12px;padding:0 12px;bord
 button{width:100%;height:52px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:600 16px Poppins,sans-serif;cursor:pointer}
 button:disabled{opacity:.5}
 input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-#msg{margin:12px 0 0;color:var(--red);font-weight:600;min-height:32px}
+.msg{margin:12px 0 0;color:var(--red);font-weight:600;min-height:32px}
 .stamp{width:max-content;margin:24px auto;padding:8px 24px;border:5px double var(--green);color:var(--green);font-size:34px;font-weight:700;border-radius:10px;transform:rotate(-9deg);animation:slam .45s ease-out}
 @keyframes slam{from{transform:scale(2.6) rotate(12deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.stamp{animation:none}}
 .meme{margin:0 0 32px;padding:12px;border:3px solid var(--ink);border-radius:8px;background:#fff;text-align:center;font-weight:700;line-height:24px}
 .meme b{display:block;font-size:56px;line-height:72px}
+.note{margin:0 0 32px;padding:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:14px;line-height:24px}
+.hint{margin:0 0 8px;font-size:14px;line-height:24px;min-height:24px;color:var(--ink)}
 [hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
+  <!-- STUDENTS (unchanged) -->
   <section id="ask" hidden>
     <h1>Your password bunked again.</h1>
     <div class="row"><span>Old password</span><span class="a">A (absent)</span></div>
@@ -44,7 +47,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
       <label for="p2">Type it again, like a punishment line</label>
       <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
       <button id="go">Save new password</button>
-      <p id="msg" role="alert"></p>
+      <p id="msg" class="msg" role="alert"></p>
     </form>
   </section>
   <section id="ok" hidden>
@@ -59,10 +62,39 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
     <div class="meme">Fake email: “Trust me bro, I’m real.”<b>🕵️</b>Real email: “I have the link.”</div>
     <p>Now go back to the SAMS app and tap <strong>“I have verified”</strong>. Keep signing in with your PRN or initials.</p>
   </section>
+
+  <!-- FACULTY, STAFF AND PARENTS (professional) -->
+  <section id="fask" hidden>
+    <h1>Set a new password.</h1>
+    <div class="row"><span>Old password</span><span class="a">Retired</span></div>
+    <div class="row"><span>New password</span><span class="p">Active</span></div>
+    <p>Choose a new password for your SAMS account.</p>
+    <div class="note">Use at least 6 characters. Do not use your initials or the starting password, and do not share it with anyone.</div>
+    <form id="ff">
+      <label for="q1">New password</label>
+      <input id="q1" type="password" autocomplete="new-password" minlength="6" required>
+      <label for="q2">Confirm new password</label>
+      <input id="q2" type="password" autocomplete="new-password" minlength="6" required>
+      <p id="hint" class="hint" aria-live="polite"></p>
+      <button id="fgo">Save new password</button>
+      <p id="fmsg" class="msg" role="alert"></p>
+    </form>
+  </section>
+  <section id="fok" hidden>
+    <h1>Password updated.</h1>
+    <div class="stamp">SAVED</div>
+    <p>Your new password is saved. Open the SAMS app and sign in with your Login ID and the new password.</p>
+  </section>
+  <section id="fmail" hidden>
+    <h1>Email verified.</h1>
+    <div class="stamp">VERIFIED</div>
+    <p>Go back to the SAMS app and tap <strong>“I have verified”</strong>. Keep signing in with your Login ID.</p>
+  </section>
+
+  <!-- Expired link (same for everyone) -->
   <section id="bad" hidden>
-    <h1>This link missed the lecture.</h1>
-    <div class="meme">POV: you clicked yesterday’s link<b>💀</b></div>
-    <p id="why">It has expired or was already used. Ask for a new reset email from the app.</p>
+    <h1>This link has expired.</h1>
+    <p id="why">It has expired or was already used. Please ask for a new reset email from the app.</p>
   </section>
 </main>
 <script>
@@ -70,11 +102,29 @@ const URL_ = "https://pcantlgugoyjhvlepkti.supabase.co";
 const KEY = "sb_publishable_Sle0VqtYVfcyoUl18HNiXQ_Gs18_P-S"; // public key, safe in a web page
 const $ = id => document.getElementById(id);
 const h = new URLSearchParams(location.hash.slice(1));
-const token = h.get("type") === "recovery" ? h.get("access_token") : null;
+const kind = h.get("type"), at = h.get("access_token");
+const token = kind === "recovery" ? at : null;
 history.replaceState(null, "", location.pathname); // keep the token out of the address bar
-$(token ? "ask" : h.get("type") === "email_change" ? "mail" : "bad").hidden = false;
 
-// The face judges the password while it is typed.
+// Only a student gets the funny page. Staff, parents, or anyone we cannot identify get the professional one.
+async function isStudent() {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 3000);
+  try {
+    const H = { apikey: KEY, Authorization: "Bearer " + at }, o = { headers: H, signal: ctl.signal };
+    const u = await (await fetch(URL_ + "/auth/v1/user", o)).json();
+    if (/@students\.sams$/i.test(u.email || "")) return true;
+    const r = await (await fetch(URL_ + "/rest/v1/user_roles?select=role&user_id=eq." + encodeURIComponent(u.id), o)).json();
+    return Array.isArray(r) && r.length > 0 && r.every(x => x.role === "STUDENT");
+  } catch (e) { return false; } finally { clearTimeout(t); }
+}
+let student = false;
+(async () => {
+  const view = token ? "ask" : kind === "email_change" ? "mail" : "bad";
+  if (view !== "bad" && at) student = await isStudent();
+  $(view === "bad" ? "bad" : (student ? "" : "f") + view).hidden = false;
+})();
+
+// Students: the face judges the password while it is typed.
 $("p1").oninput = $("p2").oninput = () => {
   const a = $("p1").value, b = $("p2").value;
   const [face, cap] = !a ? ["🤡", "Also me, two days later:"]
@@ -86,30 +136,46 @@ $("p1").oninput = $("p2").oninput = () => {
   $("face").textContent = face;
   $("cap").textContent = cap;
 };
-
-$("f").onsubmit = async e => {
-  e.preventDefault();
-  const a = $("p1").value, msg = $("msg");
-  if (a !== $("p2").value) { msg.textContent = "The two passwords don’t match. Check your copy."; return; }
-  msg.textContent = "";
-  $("go").disabled = true;
-  try {
-    const r = await fetch(URL_ + "/auth/v1/user", {
-      method: "PUT",
-      headers: { apikey: KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
-      body: JSON.stringify({ password: a })
-    });
-    if (!r.ok) {
-      const o = await r.json().catch(() => ({}));
-      throw new Error(o.msg || o.message || "Couldn’t save. Ask for a new reset email.");
-    }
-    $("ask").hidden = true;
-    $("ok").hidden = false;
-  } catch (err) {
-    msg.textContent = err instanceof TypeError ? "No internet. Check your connection and try again." : err.message;
-    $("go").disabled = false;
-  }
+// Faculty: a plain hint while typing.
+$("q1").oninput = $("q2").oninput = () => {
+  const a = $("q1").value, b = $("q2").value;
+  $("hint").textContent = !a ? ""
+    : a.length < 6 ? "Use at least 6 characters."
+    : /^(123456|password|qwerty|p1234567)$/i.test(a) ? "This is too easy to guess. Please choose another."
+    : !b ? "Type the password again to confirm."
+    : a !== b ? "The two passwords do not match yet."
+    : "Passwords match.";
 };
+
+// One save routine for both pages.
+function wire(form, p1, p2, btn, msgEl, okId, askId, mismatch, weak) {
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const a = $(p1).value, msg = $(msgEl);
+    if (a !== $(p2).value) { msg.textContent = mismatch; return; }
+    if (weak && /^p1234567$/i.test(a)) { msg.textContent = weak; return; }
+    msg.textContent = "";
+    $(btn).disabled = true;
+    try {
+      const r = await fetch(URL_ + "/auth/v1/user", {
+        method: "PUT",
+        headers: { apikey: KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ password: a })
+      });
+      if (!r.ok) {
+        const o = await r.json().catch(() => ({}));
+        throw new Error(o.msg || o.message || "Couldn’t save. Ask for a new reset email.");
+      }
+      $(askId).hidden = true;
+      $(okId).hidden = false;
+    } catch (err) {
+      msg.textContent = err instanceof TypeError ? "No internet. Check your connection and try again." : err.message;
+      $(btn).disabled = false;
+    }
+  };
+}
+wire($("f"), "p1", "p2", "go", "msg", "ok", "ask", "The two passwords don’t match. Check your copy.", null);
+wire($("ff"), "q1", "q2", "fgo", "fmsg", "fok", "fask", "The two passwords do not match. Please check and try again.", "Please choose a password different from the starting one.");
 </script>
 </body>
 </html>
